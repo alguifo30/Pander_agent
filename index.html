@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pandero Conversacional · Demo Interactiva</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pr:#0052CC;--prl:#2B70E0;--gd:#F5A800;--gdl:#FFBC2E;
+  --bg:#030B1A;--bg-c:#06102A;--bg-cc:#081430;
+  --wh:#EEF2FF;--mu:#445577;--mul:#7A90B8;
+  --bd:rgba(255,255,255,.06);--bd2:rgba(255,255,255,.11);
+  --wa-bg:#0B141A;--wa-rv:#1E2B3E;--wa-sn:#003A8F;--wa-hd:#003A8F;--wa-br:#1A2535;--wa-tx:#E8EDF5;--wa-mt:#7A90B0;
+}
+html{height:100%}
+body{background-color:var(--bg);background-image:linear-gradient(rgba(0,82,204,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(0,82,204,.04) 1px,transparent 1px);background-size:56px 56px;color:var(--wh);font-family:'Space Grotesk','Helvetica Neue',Arial,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.g1{position:fixed;top:-200px;right:-150px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,82,204,.10) 0%,transparent 68%);pointer-events:none;z-index:0}
+.g2{position:fixed;bottom:-200px;left:-120px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,168,0,.07) 0%,transparent 68%);pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:430px}
+.head-brand{display:flex;align-items:center;gap:10px;margin-bottom:2px}
+.head-brand .bn{font-size:16px;font-weight:800;letter-spacing:.06em}
+.head-brand .bd{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);background:rgba(245,168,0,.1);padding:4px 11px;border-radius:40px;border:1px solid rgba(245,168,0,.25)}
+.demo-badge{display:flex;align-items:center;gap:8px;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mul)}
+.d-dot{width:8px;height:8px;background:#FF3B3B;border-radius:50%;animation:blink 1.6s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.phone-wrap{width:100%;background:#111;border-radius:48px;padding:10px 10px 22px;box-shadow:0 0 0 2px #2A2A2A,0 0 0 10px #0D0D0D,0 60px 120px rgba(0,0,0,.9);position:relative}
+.phone-dyn{width:115px;height:30px;background:#111;border-radius:0 0 20px 20px;margin:0 auto 2px;display:flex;align-items:center;justify-content:center;gap:8px}
+.phone-dyn-cam{width:10px;height:10px;background:#1A1A1A;border-radius:50%;border:1px solid #333}
+.phone-dyn-mic{width:4px;height:10px;background:#1A1A1A;border-radius:2px}
+.phone-status{display:flex;justify-content:space-between;align-items:center;padding:0 22px 6px;font-size:12px;font-weight:700;color:#E8EDF5}
+.phone-status-r{display:flex;align-items:center;gap:5px;font-size:11px}
+.phone-inner{border-radius:36px;overflow:hidden;background:var(--wa-bg)}
+.wa-hd{background:var(--wa-hd);padding:10px 14px;display:flex;align-items:center;gap:10px}
+.wa-back{color:rgba(255,255,255,.8);font-size:18px;cursor:pointer}
+.wa-av{width:36px;height:36px;flex-shrink:0;background:linear-gradient(135deg,var(--pr),var(--gd));border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;border:2px solid rgba(255,255,255,.15)}
+.wa-nm{font-size:13px;font-weight:700;color:var(--wa-tx)}
+.wa-st{font-size:10px;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:4px}
+.wa-std{width:5px;height:5px;background:#25D366;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+.wa-hd-r{margin-left:auto;display:flex;gap:16px;color:rgba(255,255,255,.75);font-size:15px}
+.wa-msgs{background-color:var(--wa-bg);min-height:400px;max-height:440px;overflow-y:auto;overflow-x:hidden;padding:10px 10px 6px;display:flex;flex-direction:column;gap:2px;scroll-behavior:smooth}
+.wa-msgs::-webkit-scrollbar{width:0}
+.wa-date{text-align:center;margin:8px 0}
+.wa-date span{background:rgba(0,58,143,.4);border-radius:8px;padding:3px 10px;font-size:10px;color:rgba(255,255,255,.7)}
+.mw{display:flex;flex-direction:column;margin-bottom:2px}
+.mw.rv{align-items:flex-start;padding-left:4px}
+.mw.sn{align-items:flex-end;padding-right:4px}
+.wb{max-width:82%;border-radius:8px;padding:7px 10px 18px;position:relative;font-size:12.5px;line-height:1.5}
+.wb.rv{background:var(--wa-rv);border-top-left-radius:0;color:var(--wa-tx)}
+.wb.rv::before{content:'';position:absolute;top:0;left:-7px;border-top:8px solid var(--wa-rv);border-left:8px solid transparent;width:0;height:0}
+.wb.sn{background:var(--wa-sn);border-top-right-radius:0;color:var(--wa-tx)}
+.wb.sn::before{content:'';position:absolute;top:0;right:-7px;border-top:8px solid var(--wa-sn);border-right:8px solid transparent;width:0;height:0}
+.wbm{position:absolute;bottom:4px;right:8px;font-size:10px;color:rgba(255,255,255,.45);display:flex;align-items:center;gap:3px}
+.wa-chips{display:flex;flex-wrap:wrap;gap:5px;padding:3px 4px 6px}
+.wa-chip{background:rgba(0,58,143,.25);border:1px solid rgba(0,82,204,.4);border-radius:20px;padding:6px 13px;font-size:11px;font-weight:600;color:#8BB8FF;cursor:pointer;transition:all .2s;font-family:inherit}
+.wa-chip:hover{background:rgba(0,82,204,.4);color:#fff;transform:translateY(-1px)}
+.typing{background:var(--wa-rv);border-radius:8px;border-top-left-radius:0;padding:10px 14px;width:fit-content;display:none;gap:4px;align-items:center;position:relative}
+.typing::before{content:'';position:absolute;top:0;left:-7px;border-top:8px solid var(--wa-rv);border-left:8px solid transparent;width:0;height:0}
+.typing.show{display:flex}
+.td{width:7px;height:7px;background:var(--wa-mt);border-radius:50%;animation:tdb 1.4s infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes tdb{0%,80%,100%{transform:scale(.65);opacity:.35}40%{transform:scale(1);opacity:1}}
+.vb-wrap{display:flex;align-items:center;gap:7px;min-width:160px}
+.vb-play{width:28px;height:28px;flex-shrink:0;background:rgba(245,168,0,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;border:1px solid rgba(245,168,0,.3)}
+.vb-wave{flex:1;display:flex;align-items:center;gap:2px;height:24px}
+.vb-bar{width:2.5px;border-radius:2px;background:rgba(245,168,0,.6)}
+.vb-bar:nth-child(odd){height:12px}.vb-bar:nth-child(even){height:20px}.vb-bar:nth-child(3n){height:16px}
+.vb-time{font-size:10px;color:var(--wa-mt);flex-shrink:0}
+.vb-tr{font-size:11px;color:rgba(255,255,255,.5);font-style:italic;border-top:1px solid rgba(255,255,255,.06);padding-top:4px;margin-top:4px}
+.prod-mini{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);border-radius:9px;padding:11px;margin-bottom:7px;cursor:pointer;transition:all .2s}
+.prod-mini:last-child{margin-bottom:0}
+.prod-mini:hover{border-color:rgba(0,82,204,.4);background:rgba(0,82,204,.06)}
+.pm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.pm-cat{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pm-tag{font-size:9px;color:var(--wa-mt)}
+.pm-name{font-size:14px;font-weight:800;color:var(--wa-tx);line-height:1.2;margin-bottom:3px}
+.pm-desc{font-size:10.5px;color:var(--wa-mt);line-height:1.45;margin-bottom:7px}
+.pm-specs{display:flex;flex-direction:column;gap:3px;border-top:1px solid rgba(255,255,255,.07);padding-top:7px}
+.pm-spec{display:flex;align-items:center;gap:6px;font-size:10.5px}
+.pm-spec .k{color:var(--wa-mt);min-width:78px}
+.pm-spec .v{color:var(--wa-tx);font-weight:600}
+.pm-spec .v.tl{color:#8BB8FF}.pm-spec .v.gold{color:var(--gd)}
+.sum-c{background:rgba(0,82,204,.06);border:1px solid rgba(0,82,204,.2);border-radius:8px;padding:11px}
+.sum-h{font-size:9.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#8BB8FF;margin-bottom:8px}
+.sum-r{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);gap:8px}
+.sum-r:last-child{border-bottom:none}
+.sk{color:var(--wa-mt);font-size:11px}.sv{color:var(--wa-tx);font-weight:600;text-align:right;font-size:11px}
+.sv.hi{color:var(--gd)}
+.wa-pill{display:inline-flex;align-items:center;gap:5px;background:rgba(37,211,102,.09);border:1px solid rgba(37,211,102,.2);color:#25D366;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;margin-top:8px}
+.wa-bar-w{background:var(--wa-br);padding:8px 10px;display:flex;align-items:center;gap:7px;border-top:1px solid rgba(255,255,255,.05)}
+.wa-emo{background:none;border:none;cursor:pointer;font-size:20px;color:var(--wa-mt);padding:4px;flex-shrink:0}
+.inp-w{flex:1;position:relative;display:flex;align-items:center}
+.wa-inp{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:8px 14px;font-size:12px;color:var(--wa-tx);font-family:inherit;outline:none;transition:border-color .2s}
+.wa-inp::placeholder{color:rgba(122,144,176,.7)}
+.wa-inp:focus{border-color:rgba(0,82,204,.4)}
+.rec-st{display:none;align-items:center;gap:7px;padding:8px 12px;background:rgba(255,59,59,.08);border-radius:22px;border:1px solid rgba(255,59,59,.25);width:100%}
+.rec-st.show{display:flex}
+.rec-dot{width:8px;height:8px;background:#FF3B3B;border-radius:50%;animation:blink .8s infinite;flex-shrink:0}
+.rec-lbl{font-size:11px;color:var(--wa-tx);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1;font-style:italic}
+.rec-wave{display:flex;align-items:center;gap:2px}
+.rec-b{width:2px;border-radius:1px;background:var(--pr);animation:rbb .7s infinite}
+.rec-b:nth-child(1){height:4px}.rec-b:nth-child(2){height:10px;animation-delay:.1s}.rec-b:nth-child(3){height:6px;animation-delay:.05s}.rec-b:nth-child(4){height:12px;animation-delay:.15s}.rec-b:nth-child(5){height:4px;animation-delay:.2s}
+@keyframes rbb{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+.rec-time{font-size:11px;color:#FF3B3B;flex-shrink:0;min-width:30px;text-align:right;font-weight:700}
+.wa-send{width:38px;height:38px;flex-shrink:0;background:rgba(0,82,204,.2);border:1px solid rgba(0,82,204,.35);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;transition:all .22s;color:var(--wh)}
+.wa-send:hover{background:rgba(0,82,204,.4);transform:scale(1.08)}
+.wa-mic{width:38px;height:38px;flex-shrink:0;background:var(--pr);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;transition:all .22s;box-shadow:0 4px 14px rgba(0,82,204,.4)}
+.wa-mic:hover{background:var(--prl);transform:scale(1.06)}
+.wa-mic.rec{background:#FF3B3B;animation:micp 1s infinite}
+@keyframes micp{0%{box-shadow:0 0 0 0 rgba(255,59,59,.5)}70%{box-shadow:0 0 0 12px rgba(255,59,59,0)}100%{box-shadow:0 0 0 0 rgba(255,59,59,0)}}
+.phone-home{display:flex;justify-content:center;padding-top:10px}
+.phone-home-bar{width:100px;height:4px;background:rgba(255,255,255,.22);border-radius:2px}
+.no-sr{background:rgba(255,59,59,.05);border:1px solid rgba(255,59,59,.15);border-radius:8px;padding:7px 12px;font-size:11px;color:var(--mul);text-align:center;margin:6px}
+.foot{display:flex;gap:8px;align-items:center}
+.btn-rst{background:transparent;border:1px solid rgba(255,255,255,.08);border-radius:8px;padding:7px 16px;font-size:11px;color:var(--mu);cursor:pointer;transition:all .2s;font-family:inherit}
+.btn-rst:hover{border-color:rgba(255,255,255,.2);color:var(--wh)}
+.mic-hint{font-size:10px;color:var(--mul);text-align:center;max-width:360px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="g1"></div><div class="g2"></div>
+<div class="wrap">
+  <div class="head-brand"><span class="bn">PANDERO</span><span class="bd">Conversacional</span></div>
+  <div class="demo-badge"><span class="d-dot"></span>Demo · WhatsApp Business · Voz + Texto</div>
+  <div class="phone-wrap">
+    <div class="phone-dyn"><div class="phone-dyn-cam"></div><div class="phone-dyn-mic"></div></div>
+    <div class="phone-status"><span>9:41</span><div class="phone-status-r"><span>&#9650;&#9650;&#9650;</span><span>5G</span><span>&#128267;</span></div></div>
+    <div class="phone-inner">
+      <div class="wa-hd">
+        <span class="wa-back">&#8249;</span>
+        <div class="wa-av">&#129302;</div>
+        <div><div class="wa-nm">Pandero Asesor</div><div class="wa-st"><span class="wa-std"></span>en linea</div></div>
+        <div class="wa-hd-r"><span>&#128249;</span><span>&#128222;</span><span>&#8942;</span></div>
+      </div>
+      <div class="wa-msgs" id="wa-msgs"><div class="wa-date"><span>Hoy</span></div></div>
+      <div class="wa-bar-w">
+        <button class="wa-emo">&#128522;</button>
+        <div class="inp-w">
+          <div class="rec-st" id="rec-st">
+            <span class="rec-dot"></span>
+            <span class="rec-lbl" id="rec-lbl">Escuchando&#8230;</span>
+            <div class="rec-wave"><div class="rec-b"></div><div class="rec-b"></div><div class="rec-b"></div><div class="rec-b"></div><div class="rec-b"></div></div>
+            <span class="rec-time" id="rec-time">0:00</span>
+          </div>
+          <input type="text" id="wa-inp" class="wa-inp" placeholder="Escribe o usa el microfono&#8230;" autocomplete="off"/>
+        </div>
+        <button class="wa-send" onclick="sendText()">&#10148;</button>
+        <button class="wa-mic" id="mic-btn" onclick="toggleMic()">&#127908;</button>
+      </div>
+      <div id="no-sr" class="no-sr" style="display:none">&#9888;&#65039; Usa Chrome o Edge para reconocimiento de voz.</div>
+    </div>
+    <div class="phone-home"><div class="phone-home-bar"></div></div>
+  </div>
+  <div class="foot"><button class="btn-rst" onclick="resetChat()">&#8635; Reiniciar demo</button></div>
+  <div class="mic-hint">&#128161; Pulsa &#127908; para hablar. El asesor escucha hasta que <b>vuelvas a pulsar para enviar</b>. Si prefieres, escribe tu consulta libremente.</div>
+</div>
+<script>
+/* ═══════════════════════════════════════════
+   PANDERO CONVERSACIONAL — Vendedor Senior IA
+   Productos reales de pandero.com.pe
+   + Catálogo con precios (3 versiones × 2 cajas)
+   + Lógica de recomendación con alternativa económica
+   + Voz robusta
+═══════════════════════════════════════════ */
+
+/* ─── CATÁLOGO AUTO NUEVO (precios ficticios de prueba, en S/) ───
+   Cada modelo: 3 versiones (Entrada/Intermedia/Full) × 2 cajas (mec/aut)
+   Caja automática ≈ +S/4,000 sobre la mecánica
+   seg = segmento, para recomendar alternativas similares más económicas */
+const AUTOS_NUEVO = [
+  // ── City / Hatchback (entrada de gama) ──
+  {marca:'Suzuki', modelo:'Celerio', seg:'city', icon:'🟢', desc:'El más económico para ciudad, ágil y bajo consumo.',
+   v:{ent:{m:42900,a:46900}, int:{m:46900,a:50900}, full:{m:50900,a:54900}}},
+  {marca:'Hyundai', modelo:'Grand i10', seg:'city', icon:'💙', desc:'Compacto urbano con gran equipamiento por su precio.',
+   v:{ent:{m:46900,a:50900}, int:{m:51900,a:55900}, full:{m:56900,a:60900}}},
+  {marca:'Kia', modelo:'Picanto', seg:'city', icon:'🔴', desc:'Diseño moderno y divertido de manejar en ciudad.',
+   v:{ent:{m:45900,a:49900}, int:{m:50900,a:54900}, full:{m:55900,a:59900}}},
+  // ── Sedán ──
+  {marca:'Toyota', modelo:'Yaris Sedán', seg:'sedan', icon:'⚪', desc:'El sedán más confiable y con mejor reventa del mercado.',
+   v:{ent:{m:62900,a:66900}, int:{m:68900,a:72900}, full:{m:75900,a:79900}}},
+  {marca:'Hyundai', modelo:'Accent', seg:'sedan', icon:'🔵', desc:'Sedán espacioso, cómodo y de bajo mantenimiento.',
+   v:{ent:{m:58900,a:62900}, int:{m:64900,a:68900}, full:{m:70900,a:74900}}},
+  {marca:'Kia', modelo:'Rio Sedán', seg:'sedan', icon:'🟠', desc:'Equilibrio entre diseño, tecnología y precio.',
+   v:{ent:{m:57900,a:61900}, int:{m:63900,a:67900}, full:{m:69900,a:73900}}},
+  // ── SUV compacta ──
+  {marca:'Toyota', modelo:'Corolla Cross', seg:'suv', icon:'🏔️', desc:'SUV familiar líder en seguridad y tecnología híbrida.',
+   v:{ent:{m:98900,a:102900}, int:{m:109900,a:113900}, full:{m:122900,a:126900}}},
+  {marca:'Hyundai', modelo:'Tucson', seg:'suv', icon:'🏆', desc:'SUV premium con diseño futurista y asistencias ADAS.',
+   v:{ent:{m:92900,a:96900}, int:{m:104900,a:108900}, full:{m:118900,a:122900}}},
+  {marca:'Suzuki', modelo:'Grand Vitara', seg:'suv', icon:'🏕️', desc:'SUV accesible con opción 4x4 y bajo consumo.',
+   v:{ent:{m:78900,a:82900}, int:{m:86900,a:90900}, full:{m:95900,a:99900}}},
+  {marca:'Suzuki', modelo:'Swift', seg:'city', icon:'⚡', desc:'Hatchback ágil y deportivo, ícono urbano de bajo consumo.',
+   v:{ent:{m:52900,a:56900}, int:{m:57900,a:61900}, full:{m:62900,a:66900}}},
+  {marca:'Suzuki', modelo:'Baleno', seg:'sedan', icon:'🔶', desc:'Sedán compacto espacioso con gran equipamiento.',
+   v:{ent:{m:54900,a:58900}, int:{m:60900,a:64900}, full:{m:66900,a:70900}}},
+  {marca:'Kia', modelo:'Sonet', seg:'suv', icon:'🟡', desc:'SUV compacta urbana, la más económica de su clase.',
+   v:{ent:{m:69900,a:73900}, int:{m:76900,a:80900}, full:{m:84900,a:88900}}},
+  // ── Pick-up / Trabajo ──
+  {marca:'Toyota', modelo:'Hilux', seg:'pickup', icon:'🛻', desc:'La pick-up más resistente, ideal para trabajo y campo.',
+   v:{ent:{m:128900,a:132900}, int:{m:142900,a:146900}, full:{m:158900,a:162900}}},
+  {marca:'Mitsubishi', modelo:'L200', seg:'pickup', icon:'🚛', desc:'Pick-up robusta con excelente relación precio-valor.',
+   v:{ent:{m:118900,a:122900}, int:{m:131900,a:135900}, full:{m:145900,a:149900}}}
+];
+
+/* ─── CATÁLOGO AUTO SEMINUEVO / OCASIÓN (precios menores, año aprox) ─── */
+const AUTOS_SEMI = [
+  {marca:'Suzuki', modelo:'Celerio', seg:'city', icon:'🟢', anio:'2021', km:'38,000 km',
+   desc:'Económico de ciudad, único dueño, mantenimientos al día.', precio:{m:31900,a:35900}},
+  {marca:'Hyundai', modelo:'Grand i10', seg:'city', icon:'💙', anio:'2020', km:'45,000 km',
+   desc:'Compacto urbano impecable, ideal primer auto.', precio:{m:33900,a:37900}},
+  {marca:'Toyota', modelo:'Yaris Sedán', seg:'sedan', icon:'⚪', anio:'2021', km:'42,000 km',
+   desc:'Sedán confiable con la mejor reventa, como nuevo.', precio:{m:46900,a:50900}},
+  {marca:'Hyundai', modelo:'Accent', seg:'sedan', icon:'🔵', anio:'2020', km:'52,000 km',
+   desc:'Sedán espacioso y cómodo, excelente estado.', precio:{m:42900,a:46900}},
+  {marca:'Suzuki', modelo:'Grand Vitara', seg:'suv', icon:'🏕️', anio:'2021', km:'40,000 km',
+   desc:'SUV con opción 4x4, perfecta para aventura y ciudad.', precio:{m:58900,a:62900}},
+  {marca:'Suzuki', modelo:'Swift', seg:'city', icon:'⚡', anio:'2021', km:'34,000 km',
+   desc:'Hatchback deportivo, único dueño, súper cuidado.', precio:{m:38900,a:42900}},
+  {marca:'Hyundai', modelo:'Tucson', seg:'suv', icon:'🏆', anio:'2020', km:'55,000 km',
+   desc:'SUV premium full equipo, un solo dueño.', precio:{m:69900,a:73900}},
+  {marca:'Toyota', modelo:'Hilux', seg:'pickup', icon:'🛻', anio:'2020', km:'60,000 km',
+   desc:'Pick-up de trabajo resistente, lista para el campo.', precio:{m:95900,a:99900}},
+  {marca:'Kia', modelo:'Rio Sedán', seg:'sedan', icon:'🟠', anio:'2021', km:'36,000 km',
+   desc:'Sedán moderno con tecnología, muy cuidado.', precio:{m:39900,a:43900}}
+];
+
+const SEG_LABEL = {city:'Citycar / Hatchback', sedan:'Sedán', suv:'SUV', pickup:'Pick-up'};
+const SEG_ICON = {city:'🚗', sedan:'🚙', suv:'🏔️', pickup:'🛻'};
+const VER_LABEL = {ent:'Entrada', int:'Intermedia', full:'Full'};
+
+/* ─── PANDERO CASA ─── */
+const CASA_ITEMS = {
+  nueva: [
+    {id:'adq', name:'Adquisición de Inmueble', tag:'Depa · Casa · Terreno · Local', icon:'🏠',
+     desc:'Tu vivienda, terreno o local comercial financiado sin cuota inicial.',
+     specs:{Plazo:'Hasta 120 meses', Bien:'Inmueble nuevo', Cuota:'desde S/ 690/mes', Adj:'Sorteo o remate'},
+     reco:'El plazo más largo (120 meses) para la cuota más cómoda.'}
+  ],
+  seminueva: [
+    {id:'adq_semi', name:'Adquisición Inmueble Usado', tag:'Vivienda de segunda', icon:'🏘️',
+     desc:'Financia la compra de una vivienda usada en buen estado.',
+     specs:{Plazo:'Hasta 120 meses', Bien:'Inmueble usado', Cuota:'desde S/ 590/mes', Adj:'Sorteo o remate'},
+     reco:'Más metros y mejor ubicación por el mismo presupuesto.'},
+    {id:'amp', name:'Ampliación y Remodelación', tag:'Mejora tu vivienda', icon:'🔨',
+     desc:'Amplía o remodela tu vivienda actual con financiamiento.',
+     specs:{Plazo:'Hasta 60 meses', Bien:'Mejora de vivienda', Cuota:'desde S/ 480/mes', Adj:'Sorteo o remate'},
+     reco:'Ideal si ya tienes casa y quieres mejorarla sin descapitalizarte.'}
+  ]
+};
+
+/* ─── ESTADO ─── */
+const S={INIT:0, AUTO_COND:1, AUTO_NEED:2, AUTO_SHOW:3, AUTO_DETAIL:4,
+         CASA_COND:5, CASA_SHOW:6, CASA_DETAIL:7, ASOC:8, SIM:9, DONE:10};
+let step=S.INIT;
+let ctx={producto:null, condicion:null, seg:null, marca:null, modelo:null,
+         version:null, caja:null, item:null, monto:null, cuota:null, etapa:'Lead nuevo'};
+
+/* ─── NLP ─── */
+function norm(t){return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9\s]/g,' ')}
+function detectProducto(t){
+  if(/\b(auto|carro|coche|vehiculo|camioneta|movilidad|0 km|nuevo|seminuevo|usado|pickup|suv|sedan|hatchback)\b/.test(t)) return 'auto';
+  if(/\b(casa|depa|departamento|vivienda|terreno|local|inmueble|hogar|propiedad|remodel|ampliac)\b/.test(t)) return 'casa';
+  return null;
+}
+function detectCondicion(t){
+  if(/\b(seminuevo|semi|usado|segunda|ocasion|economico|barato)\b/.test(t)) return 'seminuevo';
+  if(/\b(nuevo|0 km|cero|estrenar|nueva)\b/.test(t)) return 'nuevo';
+  return null;
+}
+function detectSegmento(t){
+  if(/\b(suv|todoterreno|4x4|camioneta|familiar|familia|aventura)\b/.test(t)) return 'suv';
+  if(/\b(pickup|pick.?up|carga|trabajo|hilux|campo)\b/.test(t)) return 'pickup';
+  if(/\b(sedan|sedn|ejecutivo)\b/.test(t)) return 'sedan';
+  if(/\b(city|citycar|hatchback|hatch|compacto|ciudad|chico|pequeno|primer.?auto|economico)\b/.test(t)) return 'city';
+  return null;
+}
+function detectMarca(t){
+  const marcas={toyota:'Toyota',suzuki:'Suzuki',hyundai:'Hyundai',hundai:'Hyundai',kia:'Kia',mitsubishi:'Mitsubishi'};
+  for(const[k,v]of Object.entries(marcas)){if(t.includes(k))return v}
+  return null;
+}
+function detectModelo(t){
+  const all=AUTOS_NUEVO.concat(AUTOS_SEMI);
+  for(const a of all){if(t.includes(norm(a.modelo)))return a.modelo}
+  return null;
+}
+function detectCaja(t){
+  if(/\b(automatic|automatica|aut\b)\b/.test(t)) return 'a';
+  if(/\b(mecanic|mecanica|manual|mec\b)\b/.test(t)) return 'm';
+  return null;
+}
+function detectVersion(t){
+  if(/\b(entrada|basic|economic|sencill|minim)\b/.test(t)) return 'ent';
+  if(/\b(intermedi|medi|standard|estandar)\b/.test(t)) return 'int';
+  if(/\b(full|complet|equipad|top|lujo|premium|maxim)\b/.test(t)) return 'full';
+  return null;
+}
+function detectMonto(t){
+  let m;
+  if((m=t.match(/(\d{1,3})[.,](\d{3})/))) return parseInt(m[1]+m[2]);
+  if((m=t.match(/(\d+)\s*mil/))) return parseInt(m[1])*1000;
+  if((m=t.match(/s\/\s*(\d{3,})/))) return parseInt(m[1]);
+  if((m=t.match(/\b(\d{4,})\b/))) return parseInt(m[1]);
+  return null;
+}
+function wantsAsesor(t){return /\b(asesor|hablar|llamar|persona|humano|agente|contact)\b/.test(t)}
+function wantsSim(t){return /\b(simular|simulacion|cuota|cuanto.?pago|cotizar|cotizacion)\b/.test(t)}
+function isAsoc(t){return /\b(asociado|ya soy|soy cliente|mi estado|mi cuenta|mi contrato|asamblea|adjudic)\b/.test(t)}
+
+/* ─── RENDER UTILS ─── */
+function fS(n){return 'S/ '+n.toLocaleString('es-PE')}
+function ts(){return new Date().toLocaleTimeString('es-PE',{hour:'2-digit',minute:'2-digit'})}
+function scr(){const m=document.getElementById('wa-msgs');setTimeout(()=>{m.scrollTop=m.scrollHeight},60)}
+function waFormat(s){return s.replace(/\*([^*]+)\*/g,'<b>$1</b>').replace(/_([^_]+)_/g,'<i>$1</i>')}
+
+function botMsg(html,chips,delay){
+  const D=delay||1000;
+  const msgs=document.getElementById('wa-msgs');
+  const tw=document.createElement('div');tw.className='mw rv';
+  tw.innerHTML='<div class="typing show"><div class="td"></div><div class="td"></div><div class="td"></div></div>';
+  msgs.appendChild(tw);scr();
+  setTimeout(()=>{
+    tw.remove();
+    const w=document.createElement('div');w.className='mw rv';
+    w.innerHTML='<div class="wb rv">'+waFormat(html)+'<div class="wbm">'+ts()+'</div></div>';
+    msgs.appendChild(w);
+    if(chips&&chips.length){
+      const cw=document.createElement('div');cw.className='wa-chips';
+      chips.forEach(c=>{const b=document.createElement('button');b.className='wa-chip';b.textContent=c.l;b.onclick=()=>{document.querySelectorAll('.wa-chips').forEach(x=>x.remove());chip(c.v,c.l)};cw.appendChild(b)});
+      msgs.appendChild(cw);
+    }
+    scr();
+  },D);
+}
+function userMsg(text,isVoice){
+  document.querySelectorAll('.wa-chips').forEach(x=>x.remove());
+  const msgs=document.getElementById('wa-msgs');
+  const w=document.createElement('div');w.className='mw sn';
+  if(isVoice){
+    const dur='0:0'+(Math.floor(Math.random()*4)+2);
+    w.innerHTML='<div class="wb sn"><div class="vb-wrap"><div class="vb-play">&#9654;</div><div class="vb-wave">'+Array(10).fill('<div class="vb-bar"></div>').join('')+'</div><span class="vb-time">'+dur+'</span></div><div class="vb-tr">&#128483; "'+text+'"</div><div class="wbm">'+ts()+' &#10003;&#10003;</div></div>';
+  } else {
+    w.innerHTML='<div class="wb sn">'+text+'<div class="wbm">'+ts()+' &#10003;&#10003;</div></div>';
+  }
+  msgs.appendChild(w);scr();
+}
+
+/* ─── CARD RENDER: AUTO NUEVO ─── */
+function cardAutoNuevo(a){
+  return '<div class="prod-mini"><div class="pm-head"><span class="pm-cat" style="color:#0052CC">'+a.marca+'</span><span class="pm-tag">'+SEG_LABEL[a.seg]+'</span></div>'+
+    '<div class="pm-name">'+a.icon+' '+a.modelo+'</div><div class="pm-desc">'+a.desc+'</div>'+
+    '<div class="pm-specs" style="border-top:1px solid rgba(255,255,255,.07)">'+
+      '<div class="pm-spec" style="font-size:9px;color:var(--wa-mt)"><span class="k"></span><span style="flex:1;text-align:center">⚙️ Mecánica</span><span style="flex:1;text-align:center">🤖 Automática</span></div>'+
+      '<div class="pm-spec"><span class="k">Entrada</span><span class="v" style="flex:1;text-align:center">'+fS(a.v.ent.m)+'</span><span class="v tl" style="flex:1;text-align:center">'+fS(a.v.ent.a)+'</span></div>'+
+      '<div class="pm-spec"><span class="k">Intermedia</span><span class="v" style="flex:1;text-align:center">'+fS(a.v.int.m)+'</span><span class="v tl" style="flex:1;text-align:center">'+fS(a.v.int.a)+'</span></div>'+
+      '<div class="pm-spec"><span class="k">Full</span><span class="v" style="flex:1;text-align:center">'+fS(a.v.full.m)+'</span><span class="v gold" style="flex:1;text-align:center">'+fS(a.v.full.a)+'</span></div>'+
+    '</div></div>';
+}
+/* ─── CARD RENDER: AUTO SEMINUEVO ─── */
+function cardAutoSemi(a){
+  return '<div class="prod-mini"><div class="pm-head"><span class="pm-cat" style="color:#F5A800">'+a.marca+' · Ocasión</span><span class="pm-tag">'+a.anio+' · '+a.km+'</span></div>'+
+    '<div class="pm-name">'+a.icon+' '+a.modelo+'</div><div class="pm-desc">'+a.desc+'</div>'+
+    '<div class="pm-specs" style="border-top:1px solid rgba(255,255,255,.07)">'+
+      '<div class="pm-spec"><span class="k">Caja mecánica</span><span class="v" style="flex:1;text-align:right">'+fS(a.precio.m)+'</span></div>'+
+      '<div class="pm-spec"><span class="k">Caja automática</span><span class="v gold" style="flex:1;text-align:right">'+fS(a.precio.a)+'</span></div>'+
+    '</div></div>';
+}
+
+/* ═══════════════ FLUJO AUTO (vendedor senior) ═══════════════ */
+/* P1 ya respondida (auto). P2 CRÍTICA: ¿nuevo o seminuevo? */
+function startAuto(){
+  step=S.AUTO_COND; ctx.producto='auto';
+  botMsg('&#161;Excelente elección! &#128640; En *Pandero Auto* te ayudo a encontrar el ideal.\n\nPrimero, lo más importante: &#191;buscas un *auto nuevo* (0 km) o prefieres un *seminuevo de ocasión* a mejor precio?',
+    [{l:'✨ Auto Nuevo (0 km)', v:'cond_nuevo'},{l:'🚙 Seminuevo (ocasión)', v:'cond_semi'},{l:'🤔 ¿Cuál me conviene?', v:'cond_ayuda'}]);
+}
+/* P3 CRÍTICA: qué tipo/segmento necesita -> acota el catálogo */
+function askAutoNeed(){
+  step=S.AUTO_NEED;
+  const cond = ctx.condicion==='nuevo' ? 'nuevo' : 'seminuevo';
+  botMsg('Perfecto, *auto '+cond+'* &#128077;\n\nPara recomendarte lo mejor, cuéntame: &#191;qué tipo de auto necesitas? Puedes decirme la *marca/modelo* si ya lo tienes en mente, o elige por uso:',
+    [{l:'🚗 Económico de ciudad', v:'seg_city'},{l:'🚙 Sedán', v:'seg_sedan'},{l:'🏔️ SUV / Familiar', v:'seg_suv'},{l:'🛻 Pick-up / Trabajo', v:'seg_pickup'}]);
+}
+function askAutoHelp(){
+  // Cuando el cliente no sabe: cerrar pregunta abierta con criterios concretos
+  botMsg('Te ayudo a decidir &#128172; Dime qué pesa más para ti y yo te muestro lo ideal:',
+    [{l:'💰 El precio más bajo', v:'crit_precio'},{l:'👨‍👩‍👧 Espacio para familia', v:'crit_familia'},{l:'🏙️ Solo para la ciudad', v:'crit_ciudad'},{l:'💪 Trabajo / carga', v:'crit_trabajo'}]);
+}
+
+/* Cuando el cliente da la MARCA: mostrar los tipos/modelos de esa marca */
+function showBrandTypes(marca){
+  ctx.marca=marca;
+  step=S.AUTO_NEED;
+  const pool=ctx.condicion==='nuevo'?AUTOS_NUEVO:AUTOS_SEMI;
+  const ms=pool.filter(a=>a.marca===marca);
+  if(!ms.length){
+    botMsg('Por ahora no tengo *'+marca+'* en '+(ctx.condicion==='nuevo'?'nuevo':'seminuevo')+' &#128542; &#191;Te muestro otras marcas por tipo de auto?',
+      [{l:'🚗 Ciudad', v:'seg_city'},{l:'🚙 Sedán', v:'seg_sedan'},{l:'🏔️ SUV', v:'seg_suv'},{l:'🛻 Pick-up', v:'seg_pickup'}]);
+    return;
+  }
+  // Segmentos disponibles para esa marca (sin repetir)
+  const segs=[...new Set(ms.map(a=>a.seg))];
+  if(segs.length===1){
+    // La marca solo tiene un tipo -> mostrar directo sus modelos
+    showBrandSegment(marca, segs[0]);
+    return;
+  }
+  // Preguntar qué tipo de esa marca quiere (una sola pregunta)
+  let html='&#161;'+marca+', excelente elección! &#128077; Tenemos varios modelos. &#191;Qué tipo buscas?';
+  const chips=segs.map(s=>({l:SEG_ICON[s]+' '+SEG_LABEL[s], v:'brandseg_'+s}));
+  botMsg(html, chips);
+}
+
+/* Modelos de una marca dentro de un segmento */
+function showBrandSegment(marca, seg){
+  ctx.marca=marca; ctx.seg=seg; step=S.AUTO_SHOW;
+  const pool=ctx.condicion==='nuevo'?AUTOS_NUEVO:AUTOS_SEMI;
+  let ms=pool.filter(a=>a.marca===marca && a.seg===seg);
+  if(!ms.length) ms=pool.filter(a=>a.marca===marca);
+  const segName=SEG_LABEL[seg]||'autos';
+  let html='Te muestro los *'+marca+'* en '+segName+' ('+(ctx.condicion==='nuevo'?'nuevo':'seminuevo')+') &#128071;\n\n';
+  if(ctx.condicion==='nuevo'){
+    ms.sort((a,b)=>a.v.ent.m-b.v.ent.m);
+    ms.forEach(a=>{html+=cardAutoNuevo(a)});
+    const cheapest=ms.reduce((p,c)=>c.v.ent.m<p.v.ent.m?c:p,ms[0]);
+    html+='\n&#128161; El más accesible es el '+cheapest.modelo+' desde '+fS(cheapest.v.ent.m)+'.';
+  } else {
+    ms.sort((a,b)=>a.precio.m-b.precio.m);
+    ms.forEach(a=>{html+=cardAutoSemi(a)});
+    const cheapest=ms.reduce((p,c)=>c.precio.m<p.precio.m?c:p,ms[0]);
+    html+='\n&#128161; El más accesible es el '+cheapest.modelo+' desde '+fS(cheapest.precio.m)+'.';
+  }
+  html+='\n\n&#191;Cuál te interesa?';
+  const chips=ms.map(a=>({l:a.icon+' '+a.modelo, v:'pick_'+norm(a.modelo).replace(/\s/g,'')}));
+  chips.push({l:'🔎 Ver otras marcas', v:'other_models'});
+  botMsg(html, chips);
+}
+
+/* Mostrar opciones ACOTADAS (máx 2-3) + alternativa económica */
+function showAutoOptions(seg){
+  ctx.seg=seg;
+  step=S.AUTO_SHOW;
+  if(ctx.condicion==='nuevo'){
+    let list=AUTOS_NUEVO.filter(a=>a.seg===seg);
+    list.sort((a,b)=>a.v.ent.m-b.v.ent.m);
+    // 3 recomendaciones principales (la primera suele ser la más económica)
+    let main=list.slice(0,3);
+    // Si el segmento tiene menos de 3, completar con una alternativa económica de otro segmento
+    if(main.length<3){
+      const cheaper=findCheaperAlternative(seg,'nuevo');
+      if(cheaper && !main.find(x=>x.modelo===cheaper.modelo)) main.push(cheaper);
+    }
+    const segName=SEG_LABEL[seg]||'autos';
+    let html='Te muestro mis *3 mejores recomendaciones* en '+segName+' (nuevo) &#128071;\n\n';
+    main.forEach(a=>{html+=cardAutoNuevo(a)});
+    // Resaltar la opción más económica del grupo
+    const cheapest=main.reduce((p,c)=>c.v.ent.m<p.v.ent.m?c:p,main[0]);
+    html+='\n&#128161; *Tip de asesor:* el más económico es el '+cheapest.marca+' '+cheapest.modelo+' desde '+fS(cheapest.v.ent.m)+' — ideal si buscas la cuota más baja.';
+    html+='\n\n&#191;Cuál te interesa? Te armo la simulación al toque.';
+    const chips=main.map(a=>({l:a.icon+' '+a.modelo, v:'pick_'+norm(a.modelo).replace(/\s/g,'')}));
+    chips.push({l:'🔎 Buscar otros modelos', v:'other_models'});
+    botMsg(html, chips);
+  } else {
+    let list=AUTOS_SEMI.filter(a=>a.seg===seg);
+    list.sort((a,b)=>a.precio.m-b.precio.m);
+    let main=list.slice(0,3);
+    if(main.length<3){
+      // completar con otros seminuevos económicos
+      const extra=AUTOS_SEMI.filter(a=>!main.find(x=>x.modelo===a.modelo)).sort((a,b)=>a.precio.m-b.precio.m);
+      while(main.length<3 && extra.length){main.push(extra.shift());}
+    }
+    const segName=SEG_LABEL[seg]||'autos';
+    let html='Mira mis *3 mejores ocasiones* en '+segName+' (seminuevo) &#128071;\n\n';
+    main.forEach(a=>{html+=cardAutoSemi(a)});
+    const cheapest=main.reduce((p,c)=>c.precio.m<p.precio.m?c:p,main[0]);
+    html+='\n&#128161; *Tip:* todos pasan revisión de 150 puntos con garantía. El más económico es el '+cheapest.marca+' '+cheapest.modelo+' desde '+fS(cheapest.precio.m)+'.';
+    html+='\n\n&#191;Cuál te gustó?';
+    const chips=main.map(a=>({l:a.icon+' '+a.modelo, v:'pick_'+norm(a.modelo).replace(/\s/g,'')}));
+    chips.push({l:'🔎 Buscar otros modelos', v:'other_models'});
+    botMsg(html, chips);
+  }
+}
+
+/* Buscar alternativa más económica de características similares */
+function findCheaperAlternative(seg, cond){
+  // Orden de segmentos por precio típico
+  const order={pickup:4, suv:3, sedan:2, city:1};
+  const cheaperSegs = Object.keys(order).filter(s=>order[s] < order[seg]);
+  if(cond==='nuevo'){
+    // Buscar en el mismo segmento el modelo más barato que NO sea de los 2 principales,
+    // o el más barato de un segmento más económico
+    let same=AUTOS_NUEVO.filter(a=>a.seg===seg).sort((a,b)=>a.v.ent.m-b.v.ent.m);
+    if(same.length>2) return same[2];
+    // segmento más económico
+    for(const cs of cheaperSegs.sort((a,b)=>order[b]-order[a])){
+      let cand=AUTOS_NUEVO.filter(a=>a.seg===cs).sort((a,b)=>a.v.ent.m-b.v.ent.m);
+      if(cand.length) return cand[0];
+    }
+  }
+  return null;
+}
+
+/* Detalle de un modelo elegido */
+function showAutoDetail(modeloKey){
+  const allN=AUTOS_NUEVO, allS=AUTOS_SEMI;
+  let a=null, isNuevo=ctx.condicion==='nuevo';
+  if(isNuevo){ a=allN.find(x=>norm(x.modelo).replace(/\s/g,'')===modeloKey); }
+  else { a=allS.find(x=>norm(x.modelo).replace(/\s/g,'')===modeloKey); }
+  if(!a){ // buscar en ambos
+    a=allN.find(x=>norm(x.modelo).replace(/\s/g,'')===modeloKey);
+    if(a) isNuevo=true; else { a=allS.find(x=>norm(x.modelo).replace(/\s/g,'')===modeloKey); isNuevo=false; }
+  }
+  if(!a) return;
+  ctx.marca=a.marca; ctx.modelo=a.modelo; ctx.seg=a.seg;
+  step=S.AUTO_DETAIL;
+  if(isNuevo){
+    // Vendedor senior: confirma + pregunta caja (desencadena precio exacto)
+    let html='&#161;Gran elección! El *'+a.marca+' '+a.modelo+'* es '+a.desc.charAt(0).toLowerCase()+a.desc.slice(1)+'\n\n'+cardAutoNuevo(a);
+    html+='\n&#191;En qué caja lo prefieres?';
+    botMsg(html,[{l:'⚙️ Mecánica (más económica)', v:'caja_m'},{l:'🤖 Automática (más cómoda)', v:'caja_a'}]);
+  } else {
+    let html='&#161;Buen ojo! El *'+a.marca+' '+a.modelo+' '+a.anio+'* ('+a.km+') '+a.desc.charAt(0).toLowerCase()+a.desc.slice(1)+'\n\n'+cardAutoSemi(a);
+    html+='\n&#191;Lo quieres en *mecánica* ('+fS(a.precio.m)+') o *automática* ('+fS(a.precio.a)+')?';
+    botMsg(html,[{l:'⚙️ Mecánica '+fS(a.precio.m), v:'caja_m'},{l:'🤖 Automática '+fS(a.precio.a), v:'caja_a'},{l:'🤝 Hablar con asesor', v:'connect'}]);
+  }
+}
+
+/* Tras elegir caja, si nuevo aún falta versión */
+function pickCaja(caja){
+  ctx.caja=caja;
+  if(ctx.condicion==='nuevo'){
+    step=S.AUTO_DETAIL;
+    botMsg('Anotado, caja *'+(caja==='m'?'mecánica':'automática')+'* &#128077;\n\n&#191;Qué versión te interesa? La *Entrada* ya viene bien equipada; la *Full* trae todo el lujo.',
+      [{l:'Entrada (más económica)', v:'ver_ent'},{l:'Intermedia', v:'ver_int'},{l:'Full (todo incluido)', v:'ver_full'}]);
+  } else {
+    // seminuevo: caja define precio directo -> simular
+    setAutoMonto();
+    doSim();
+  }
+}
+function pickVersion(ver){
+  ctx.version=ver;
+  setAutoMonto();
+  // Vendedor senior: confirma precio + ofrece simular
+  const a=AUTOS_NUEVO.find(x=>x.modelo===ctx.modelo);
+  if(a){
+    const precio=a.v[ver][ctx.caja||'m'];
+    let html='&#161;Listo! *'+a.marca+' '+a.modelo+'* '+VER_LABEL[ver]+', caja '+(ctx.caja==='a'?'automática':'mecánica')+':\n\n&#127942; *'+fS(precio)+'*\n\n';
+    // alternativa económica dentro del mismo modelo
+    if(ver==='full'){ html+='&#128161; La versión *Intermedia* te ahorra '+fS(a.v.full[ctx.caja||'m']-a.v.int[ctx.caja||'m'])+' con casi el mismo equipamiento.\n\n'; }
+    else if(ver==='int'){ html+='&#128161; La *Entrada* baja a '+fS(a.v.ent[ctx.caja||'m'])+' si quieres la cuota más cómoda.\n\n'; }
+    html+='&#191;Te simulo la cuota mensual con Pandero?';
+    botMsg(html,[{l:'🧮 Sí, simular cuota', v:'do_sim'},{l:'🔄 Ver otra versión', v:'back_ver'},{l:'🤝 Hablar con asesor', v:'connect'}]);
+  } else { doSim(); }
+}
+function setAutoMonto(){
+  if(ctx.condicion==='nuevo'){
+    const a=AUTOS_NUEVO.find(x=>x.modelo===ctx.modelo);
+    if(a&&ctx.version) ctx.monto=a.v[ctx.version][ctx.caja||'m'];
+    else if(a) ctx.monto=a.v.ent[ctx.caja||'m'];
+  } else {
+    const a=AUTOS_SEMI.find(x=>x.modelo===ctx.modelo);
+    if(a) ctx.monto=a.precio[ctx.caja||'m'];
+  }
+}
+
+/* ═══════════════ FLUJO CASA ═══════════════ */
+function startCasa(){
+  step=S.CASA_COND; ctx.producto='casa';
+  botMsg('&#161;Excelente! &#127968; En *Pandero Casa* financiamos tu sueño sin cuota inicial.\n\n&#191;Buscas comprar una *vivienda nueva*, una *usada/seminueva*, o *remodelar* la que ya tienes?',
+    [{l:'🏠 Vivienda nueva', v:'casacond_nueva'},{l:'🏘️ Vivienda usada', v:'casacond_semi'},{l:'🔨 Remodelar la mía', v:'casacond_remod'}]);
+}
+function showCasaOptions(cond){
+  ctx.condicion=cond;
+  step=S.CASA_SHOW;
+  let items;
+  if(cond==='nueva') items=CASA_ITEMS.nueva;
+  else if(cond==='remod') items=[CASA_ITEMS.seminueva[1]];
+  else items=CASA_ITEMS.seminueva;
+  let html='Te muestro la mejor alternativa para ti &#128071;\n\n';
+  items.forEach(it=>{
+    let specsHtml='';
+    for(const[k,v]of Object.entries(it.specs)){
+      const cls=k==='Cuota'?'tl':(k==='Adj'?'gold':'');
+      const label=k==='Adj'?'Adjudicación':k;
+      specsHtml+='<div class="pm-spec"><span class="k">'+label+'</span><span class="v '+cls+'">'+v+'</span></div>';
+    }
+    html+='<div class="prod-mini"><div class="pm-head"><span class="pm-cat" style="color:#F5A800">Pandero Casa</span><span class="pm-tag">'+it.tag+'</span></div><div class="pm-name">'+it.icon+' '+it.name+'</div><div class="pm-desc">'+it.desc+'</div><div class="pm-specs">'+specsHtml+'</div></div>';
+  });
+  html+='\n'+items[0].reco+'\n\n&#191;Simulamos tu cuota o te paso con un asesor?';
+  ctx.item=items[0];
+  botMsg(html,[{l:'🧮 Simular cuota', v:'do_sim'},{l:'🤝 Hablar con asesor', v:'connect'}]);
+}
+
+/* ═══════════════ ASOCIADO ═══════════════ */
+const ASOC_OPTS=[{l:'📋 Mi estado de cuenta',v:'as_estado'},{l:'📅 Próxima asamblea',v:'as_asamblea'},{l:'➡️ Mi próximo paso',v:'as_paso'},{l:'🤝 Hablar con asesor',v:'connect'}];
+function doAsoc(){
+  step=S.ASOC; ctx.producto='asociado'; ctx.etapa='Asociado activo';
+  botMsg('&#161;Hola de vuelta! &#128075; Me alegra atenderte. &#191;En qué te ayudo hoy?', ASOC_OPTS);
+}
+
+/* ═══════════════ SIMULACIÓN ═══════════════ */
+function doSim(){
+  // Vendedor senior: UNA pregunta a la vez. Para autos, el monto YA queda
+  // definido por modelo+caja+version, asi que NO preguntamos monto: vamos
+  // directo al resultado. Solo preguntamos monto para CASA (o auto sin modelo).
+  if(ctx.producto==='auto' && ctx.modelo){
+    // asegurar que el monto este seteado por el catalogo
+    if(!ctx.monto) setAutoMonto();
+    step=S.SIM;
+    showSimResult();
+    return;
+  }
+  step=S.SIM;
+  if(!ctx.monto){
+    botMsg('Para tu *simulación referencial*, &#191;qué monto de financiamiento tienes en mente? (puedes escribirlo o decirlo)',
+      [{l:'Hasta S/ 50,000', v:'m_50'},{l:'S/ 50,000 – S/ 90,000', v:'m_90'},{l:'S/ 90,000 – S/ 130,000', v:'m_130'},{l:'Más de S/ 130,000', v:'m_plus'}]);
+    return;
+  }
+  showSimResult();
+}
+function showSimResult(){
+  const monto=ctx.monto||50000;
+  const prod=ctx.producto||'auto';
+  let plazo=60;
+  if(prod==='casa'){ plazo = (ctx.item&&ctx.item.id==='amp')?60:120; }
+  const cuota=Math.round((monto*1.18/plazo)/10)*10;
+  ctx.cuota=cuota;
+  let nombre;
+  if(prod==='auto'){
+    nombre=(ctx.marca?ctx.marca+' ':'')+(ctx.modelo||'Auto')+(ctx.version?' '+VER_LABEL[ctx.version]:'')+(ctx.caja?' '+(ctx.caja==='a'?'Aut.':'Mec.'):'');
+  } else { nombre=ctx.item?ctx.item.name:'Pandero Casa'; }
+  let html='&#129518; Aquí tu *simulación referencial*:\n\n'+
+    '<div class="sum-c"><div class="sum-h">📊 Tu plan estimado</div>'+
+    '<div class="sum-r"><span class="sk">'+(prod==='auto'?'Vehículo':'Producto')+'</span><span class="sv">'+nombre+'</span></div>'+
+    '<div class="sum-r"><span class="sk">Financiamiento</span><span class="sv">'+fS(monto)+'</span></div>'+
+    '<div class="sum-r"><span class="sk">Plazo</span><span class="sv">'+plazo+' meses</span></div>'+
+    '<div class="sum-r"><span class="sk">Cuota mensual</span><span class="sv hi">≈ '+fS(cuota)+'/mes</span></div>'+
+    '</div>\n_Valor referencial sin intereses. Un asesor confirma el plan y la estrategia de adjudicación (sorteo o remate)._\n\n&#191;Quieres que un *asesor te contacte* para cerrar tu plan?';
+  botMsg(html,[{l:'✅ Sí, contáctenme', v:'connect'},{l:'🧮 Simular otro monto', v:'sim_again'},{l:'🔄 Ver otro auto', v:'restart'}]);
+}
+
+/* ═══════════════ HANDOFF ═══════════════ */
+function doHandoff(){
+  step=S.DONE;
+  let rows='';
+  if(ctx.producto==='auto'){
+    rows+='<div class="sum-r"><span class="sk">Producto</span><span class="sv">Pandero Auto 🚗</span></div>';
+    rows+='<div class="sum-r"><span class="sk">Condición</span><span class="sv">'+(ctx.condicion==='nuevo'?'Nuevo 0 km':'Seminuevo')+'</span></div>';
+    if(ctx.modelo) rows+='<div class="sum-r"><span class="sk">Modelo</span><span class="sv">'+(ctx.marca||'')+' '+ctx.modelo+'</span></div>';
+    if(ctx.version) rows+='<div class="sum-r"><span class="sk">Versión</span><span class="sv">'+VER_LABEL[ctx.version]+'</span></div>';
+    if(ctx.caja) rows+='<div class="sum-r"><span class="sk">Caja</span><span class="sv">'+(ctx.caja==='a'?'Automática':'Mecánica')+'</span></div>';
+    if(ctx.monto) rows+='<div class="sum-r"><span class="sk">Valor</span><span class="sv">'+fS(ctx.monto)+'</span></div>';
+    if(ctx.cuota) rows+='<div class="sum-r"><span class="sk">Cuota estimada</span><span class="sv hi">≈ '+fS(ctx.cuota)+'/mes</span></div>';
+  } else if(ctx.producto==='casa'){
+    rows+='<div class="sum-r"><span class="sk">Producto</span><span class="sv">Pandero Casa 🏡</span></div>';
+    rows+='<div class="sum-r"><span class="sk">Plan</span><span class="sv">'+(ctx.item?ctx.item.name:'Por definir')+'</span></div>';
+    if(ctx.monto) rows+='<div class="sum-r"><span class="sk">Monto</span><span class="sv">'+fS(ctx.monto)+'</span></div>';
+    if(ctx.cuota) rows+='<div class="sum-r"><span class="sk">Cuota estimada</span><span class="sv hi">≈ '+fS(ctx.cuota)+'/mes</span></div>';
+  } else {
+    rows+='<div class="sum-r"><span class="sk">Tipo</span><span class="sv">Asociado activo 👤</span></div>';
+  }
+  rows+='<div class="sum-r"><span class="sk">Etapa</span><span class="sv">'+ctx.etapa+'</span></div>';
+  rows+='<div class="sum-r"><span class="sk">Siguiente acción</span><span class="sv hi">Confirmar plan y adjudicación</span></div>';
+  botMsg('&#9989; &#161;Listo! Le paso este *resumen a tu asesor* para que _no repitas tu información_:\n\n<div class="sum-c"><div class="sum-h">📋 Resumen para el asesor</div>'+rows+'<div><span class="wa-pill">🟢 Asesor notificado</span></div></div>\n&#128222; *Un asesor de Pandero te contactará en breve.* &#161;Gracias por tu interés!', null);
+}
+
+/* ═══════════════ CHIP HANDLER ═══════════════ */
+function chip(v,l){
+  // entradas iniciales
+  if(v==='go_auto'){startAuto();return}
+  if(v==='go_casa'){startCasa();return}
+  if(v==='go_asoc'){doAsoc();return}
+  if(v==='connect'){doHandoff();return}
+  if(v==='restart'){resetFlow();startAuto();return}
+  if(v==='other_models'){
+    // Redirige a consultar otros segmentos/tipos sin perder condicion
+    step=S.AUTO_NEED;
+    botMsg('&#161;Claro! Te muestro otros tipos. &#191;Qué buscas?',
+      [{l:'🚗 Económico de ciudad', v:'seg_city'},{l:'🚙 Sedán', v:'seg_sedan'},{l:'🏔️ SUV / Familiar', v:'seg_suv'},{l:'🛻 Pick-up / Trabajo', v:'seg_pickup'}]);
+    return;
+  }
+  // condición auto — respeta marca/modelo/segmento pendientes
+  if(v==='cond_nuevo'||v==='cond_semi'){
+    ctx.condicion = v==='cond_nuevo' ? 'nuevo' : 'seminuevo';
+    if(ctx.pendingModel){ const pm=ctx.pendingModel; ctx.pendingModel=null; showAutoDetail(pm); return; }
+    if(ctx.marca){ showBrandTypes(ctx.marca); return; }
+    if(ctx.seg){ showAutoOptions(ctx.seg); return; }
+    askAutoNeed(); return;
+  }
+  if(v==='cond_ayuda'){
+    botMsg('Buena pregunta &#128172;\n\n&#8226; *Nuevo (0 km):* garantía total, lo último en tecnología, tú lo estrenas.\n&#8226; *Seminuevo:* más auto por tu presupuesto, menor cuota, revisado y con garantía Pandero.\n\n&#191;Qué prefieres priorizar?',
+      [{l:'✨ Estrenar (nuevo)', v:'cond_nuevo'},{l:'💰 Ahorrar (seminuevo)', v:'cond_semi'}]);
+    return;
+  }
+  // segmento (general, todas las marcas)
+  if(v==='seg_city'){ctx.marca=null;showAutoOptions('city');return}
+  if(v==='seg_sedan'){ctx.marca=null;showAutoOptions('sedan');return}
+  if(v==='seg_suv'){ctx.marca=null;showAutoOptions('suv');return}
+  if(v==='seg_pickup'){ctx.marca=null;showAutoOptions('pickup');return}
+  // segmento de una MARCA específica
+  if(v.startsWith('brandseg_')){const s=v.slice(9);showBrandSegment(ctx.marca,s);return}
+  // criterios (cuando no sabe)
+  if(v==='crit_precio'){showAutoOptions('city');return}
+  if(v==='crit_familia'){showAutoOptions('suv');return}
+  if(v==='crit_ciudad'){showAutoOptions('city');return}
+  if(v==='crit_trabajo'){showAutoOptions('pickup');return}
+  // pick modelo
+  if(v.startsWith('pick_')){showAutoDetail(v.slice(5));return}
+  // caja
+  if(v==='caja_m'){pickCaja('m');return}
+  if(v==='caja_a'){pickCaja('a');return}
+  // versión
+  if(v==='ver_ent'){pickVersion('ent');return}
+  if(v==='ver_int'){pickVersion('int');return}
+  if(v==='ver_full'){pickVersion('full');return}
+  if(v==='back_ver'){
+    botMsg('&#191;Qué versión prefieres?',[{l:'Entrada', v:'ver_ent'},{l:'Intermedia', v:'ver_int'},{l:'Full', v:'ver_full'}]);
+    return;
+  }
+  // casa
+  if(v==='casacond_nueva'){showCasaOptions('nueva');return}
+  if(v==='casacond_semi'){showCasaOptions('semi');return}
+  if(v==='casacond_remod'){showCasaOptions('remod');return}
+  // sim
+  if(v==='do_sim'){doSim();return}
+  if(v==='sim_again'){ctx.monto=null;doSim();return}
+  if(v==='m_50'){ctx.monto=50000;showSimResult();return}
+  if(v==='m_90'){ctx.monto=90000;showSimResult();return}
+  if(v==='m_130'){ctx.monto=130000;showSimResult();return}
+  if(v==='m_plus'){ctx.monto=160000;showSimResult();return}
+  // asociado
+  if(v==='as_estado'){step=S.SIM;botMsg('Para tu *estado de cuenta y posición en el grupo*, necesito verificar tu identidad. &#191;Continuamos con un asesor?',[{l:'✅ Verificar con asesor', v:'connect'}]);return}
+  if(v==='as_asamblea'){step=S.SIM;botMsg('&#128197; En tu *próxima asamblea* puedes adjudicar por *sorteo* o *remate* (adelantando cuotas). &#191;Quieres que un asesor te explique tu estrategia?',[{l:'✅ Sí, explíquenme', v:'connect'}]);return}
+  if(v==='as_paso'){step=S.SIM;botMsg('Tu *próximo paso* puede ser participar en la asamblea o completar documentación. Un asesor te guía.',[{l:'🤝 Hablar con asesor', v:'connect'}]);return}
+}
+
+/* ═══════════════ PROCESAR INPUT (texto/voz) ═══════════════ */
+function processInput(text,isVoice){
+  if(!text||!text.trim())return;
+  userMsg(text,isVoice);
+  const t=norm(text);
+
+  // monto en simulación
+  if(step===S.SIM||step===S.AUTO_DETAIL){
+    const monto=detectMonto(t);
+    if(monto){ctx.monto=monto;showSimResult();return}
+  }
+
+  if(step===S.INIT){
+    if(isAsoc(t)){doAsoc();return}
+    const prod=detectProducto(t);
+    if(prod==='auto'){
+      ctx.producto='auto';
+      const cond=detectCondicion(t);
+      const seg=detectSegmento(t);
+      const marca=detectMarca(t);
+      const modelo=detectModelo(t);
+      if(cond) ctx.condicion=cond;
+      if(marca) ctx.marca=marca;
+      // Si ya dio modelo -> directo al detalle (necesita condición)
+      if(modelo){
+        if(!ctx.condicion){
+          // pedir condición primero, recordando el modelo
+          ctx.pendingModel=norm(modelo).replace(/\s/g,'');
+          step=S.AUTO_COND;
+          botMsg('&#161;'+modelo+', buena elección! &#191;Lo prefieres *nuevo* (0 km) o *seminuevo*?',
+            [{l:'✨ Nuevo', v:'cond_nuevo'},{l:'🚙 Seminuevo', v:'cond_semi'}]);
+          return;
+        }
+        showAutoDetail(norm(modelo).replace(/\s/g,''));return;
+      }
+      // Si dio MARCA -> mostrar tipos de esa marca (con o sin condición)
+      if(marca){
+        if(!ctx.condicion){
+          // preguntar condición pero recordando la marca
+          step=S.AUTO_COND;
+          botMsg('&#161;'+marca+', excelente! &#191;Lo buscas *nuevo* (0 km) o *seminuevo*?',
+            [{l:'✨ Nuevo', v:'cond_nuevo'},{l:'🚙 Seminuevo', v:'cond_semi'}]);
+          return;
+        }
+        showBrandTypes(marca);return;
+      }
+      // Si dio condición + segmento -> opciones
+      if(ctx.condicion && seg){showAutoOptions(seg);return}
+      // Si dio solo segmento sin condición -> guardar seg, preguntar condición
+      if(seg && !ctx.condicion){
+        ctx.seg=seg; step=S.AUTO_COND;
+        botMsg('Perfecto &#128077; &#191;Lo buscas *nuevo* (0 km) o *seminuevo*?',
+          [{l:'✨ Nuevo', v:'cond_nuevo'},{l:'🚙 Seminuevo', v:'cond_semi'}]);
+        return;
+      }
+      // Si dio solo condición -> preguntar necesidad
+      if(ctx.condicion){askAutoNeed();return}
+      // Solo dijo "auto" -> empezar por la pregunta crítica
+      startAuto();return;
+    }
+    if(prod==='casa'){startCasa();return}
+    if(wantsSim(t)){botMsg('&#161;Con gusto! &#191;La simulación es para *auto* o *casa*?',[{l:'🚗 Auto', v:'go_auto'},{l:'🏡 Casa', v:'go_casa'}]);return}
+    botMsg('&#191;En qué te ayudo hoy? Elige o cuéntame con tus palabras &#128172;',
+      [{l:'🚗 Financiar un auto', v:'go_auto'},{l:'🏡 Financiar casa/inmueble', v:'go_casa'},{l:'👤 Ya soy asociado', v:'go_asoc'}]);
+    return;
+  }
+
+  if(step===S.AUTO_COND){
+    const cond=detectCondicion(t);
+    if(cond){
+      ctx.condicion=cond;
+      if(ctx.pendingModel){const pm=ctx.pendingModel;ctx.pendingModel=null;showAutoDetail(pm);return;}
+      if(ctx.marca){showBrandTypes(ctx.marca);return;}
+      if(ctx.seg){showAutoOptions(ctx.seg);return;}
+      askAutoNeed();return;
+    }
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;Prefieres *nuevo* o *seminuevo*?',[{l:'✨ Nuevo', v:'cond_nuevo'},{l:'🚙 Seminuevo', v:'cond_semi'}]);
+    return;
+  }
+  if(step===S.AUTO_NEED){
+    const modelo=detectModelo(t);
+    if(modelo){showAutoDetail(norm(modelo).replace(/\s/g,''));return}
+    const marca=detectMarca(t);
+    const seg=detectSegmento(t);
+    // Si da marca + tipo -> modelos de esa marca y tipo
+    if(marca && seg){showBrandSegment(marca,seg);return}
+    // Solo marca -> tipos de la marca
+    if(marca){showBrandTypes(marca);return}
+    // Solo tipo -> opciones generales
+    if(seg){showAutoOptions(seg);return}
+    if(wantsAsesor(t)){doHandoff();return}
+    askAutoHelp();return;
+  }
+  if(step===S.AUTO_SHOW){
+    const modelo=detectModelo(t);
+    if(modelo){showAutoDetail(norm(modelo).replace(/\s/g,''));return}
+    const seg=detectSegmento(t);
+    if(seg){showAutoOptions(seg);return}
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;Cuál de las opciones te interesa? O dime otro tipo de auto.',
+      [{l:'🚗 Ciudad', v:'seg_city'},{l:'🚙 Sedán', v:'seg_sedan'},{l:'🏔️ SUV', v:'seg_suv'},{l:'🛻 Pick-up', v:'seg_pickup'}]);
+    return;
+  }
+  if(step===S.AUTO_DETAIL){
+    const caja=detectCaja(t);
+    const ver=detectVersion(t);
+    if(caja) ctx.caja=caja;
+    if(ver && ctx.condicion==='nuevo'){pickVersion(ver);return}
+    if(caja){pickCaja(caja);return}
+    if(wantsSim(t)){doSim();return}
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;Lo quieres en *mecánica* o *automática*? Y te simulo la cuota.',[{l:'⚙️ Mecánica', v:'caja_m'},{l:'🤖 Automática', v:'caja_a'}]);
+    return;
+  }
+  if(step===S.CASA_COND){
+    if(/nueva|nuevo|comprar/.test(t)){showCasaOptions('nueva');return}
+    if(/usad|segund|seminuev/.test(t)){showCasaOptions('semi');return}
+    if(/remodel|ampliac|mejorar/.test(t)){showCasaOptions('remod');return}
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;Vivienda *nueva*, *usada* o *remodelar* la tuya?',[{l:'🏠 Nueva', v:'casacond_nueva'},{l:'🏘️ Usada', v:'casacond_semi'},{l:'🔨 Remodelar', v:'casacond_remod'}]);
+    return;
+  }
+  if(step===S.CASA_SHOW||step===S.CASA_DETAIL){
+    if(wantsSim(t)){doSim();return}
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;Simulamos tu cuota o te paso con un asesor?',[{l:'🧮 Simular', v:'do_sim'},{l:'🤝 Asesor', v:'connect'}]);
+    return;
+  }
+  if(step===S.SIM){
+    if(wantsAsesor(t)){doHandoff();return}
+    if(wantsSim(t)){ctx.monto=null;doSim();return}
+    botMsg('&#191;Deseas que un *asesor te contacte*?',[{l:'✅ Sí', v:'connect'},{l:'🧮 Simular otro monto', v:'sim_again'}]);
+    return;
+  }
+  if(step===S.ASOC){
+    if(wantsAsesor(t)){doHandoff();return}
+    botMsg('&#191;En qué te ayudo?', ASOC_OPTS);
+    return;
+  }
+  if(step===S.DONE){
+    botMsg('&#191;Nueva consulta?',[{l:'🚗 Auto', v:'go_auto'},{l:'🏡 Casa', v:'go_casa'}]);
+    return;
+  }
+}
+
+function sendText(){const el=document.getElementById('wa-inp');const t=el.value.trim();if(!t)return;el.value='';processInput(t,false)}
+document.addEventListener('DOMContentLoaded',()=>{const inp=document.getElementById('wa-inp');if(inp)inp.addEventListener('keydown',e=>{if(e.key==='Enter')sendText()})});
+
+/* ═══════════════ MOTOR DE VOZ ROBUSTO (auto-cierre por silencio) ═══════════════
+   Mejora clave: el asesor CIERRA SOLO cuando el cliente deja de hablar.
+   - Cada vez que llega audio, se reinicia un "timer de silencio".
+   - Si pasan SILENCE_MS sin habla nueva -> finaliza y procesa.
+   - El usuario tambien puede pulsar stop manualmente.
+   - Si el motor se corta solo pero el cliente sigue hablando, reinicia.
+═══════════════════════════════════════════════════════════════════ */
+const SpeechAPI=window.SpeechRecognition||window.webkitSpeechRecognition;
+const SILENCE_MS=1800;          // pausa que cuenta como "terminó de hablar"
+let recog=null, voiceState='idle', userStopped=false, finalizing=false;
+let finalTranscript='', interimTranscript='';
+let recTimerId=null, recSeconds=0, restartGuard=false;
+let silenceTimer=null, gotAnySpeech=false;
+
+function updateRecLabel(txt){const lbl=document.getElementById('rec-lbl');if(lbl)lbl.textContent=txt&&txt.trim()?txt:'Escuchando… (cierro al terminar)';}
+function tickTimer(){recSeconds++;const m=Math.floor(recSeconds/60),s=recSeconds%60;const el=document.getElementById('rec-time');if(el)el.textContent=m+':'+(s<10?'0'+s:s);}
+function enterListeningUI(){const mb=document.getElementById('mic-btn');mb.classList.add('rec');mb.textContent='⏹';document.getElementById('rec-st').classList.add('show');document.getElementById('wa-inp').style.display='none';recSeconds=0;updateRecLabel('Escuchando…');if(recTimerId)clearInterval(recTimerId);recTimerId=setInterval(tickTimer,1000);}
+function exitListeningUI(){const mb=document.getElementById('mic-btn');mb.classList.remove('rec');mb.textContent='🎤';document.getElementById('rec-st').classList.remove('show');document.getElementById('wa-inp').style.display='';updateRecLabel('Escuchando…');if(recTimerId){clearInterval(recTimerId);recTimerId=null;}recSeconds=0;}
+
+function armSilenceTimer(){
+  if(silenceTimer)clearTimeout(silenceTimer);
+  silenceTimer=setTimeout(()=>{
+    // Pasó el tiempo de silencio: el cliente terminó de hablar -> cerrar
+    if(voiceState==='listening' && gotAnySpeech){
+      userStopped=true;            // marca cierre intencional
+      try{recog.stop();}catch(e){finalizeRecording();}
+    }
+  }, SILENCE_MS);
+}
+function clearSilenceTimer(){if(silenceTimer){clearTimeout(silenceTimer);silenceTimer=null;}}
+
+function buildRecognizer(){
+  const r=new SpeechAPI();
+  r.lang='es-PE';r.continuous=true;r.interimResults=true;r.maxAlternatives=1;
+  r.onresult=(e)=>{
+    interimTranscript='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];
+      if(res.isFinal){finalTranscript+=res[0].transcript+' ';}
+      else{interimTranscript+=res[0].transcript;}
+    }
+    gotAnySpeech = (finalTranscript+interimTranscript).trim().length>0;
+    updateRecLabel((finalTranscript+interimTranscript).trim());
+    // Cada vez que hay voz, re-armamos el timer de silencio
+    if(gotAnySpeech) armSilenceTimer();
+  };
+  // Cuando el motor detecta fin de habla, también disparamos el cierre
+  r.onspeechend=()=>{ if(voiceState==='listening' && gotAnySpeech) armSilenceTimer(); };
+  r.onerror=(e)=>{
+    if(e.error==='not-allowed'||e.error==='service-not-allowed'){
+      userStopped=true;clearSilenceTimer();exitListeningUI();voiceState='idle';
+      botMsg('&#9888;&#65039; No tengo permiso para el micrófono. Revisa los permisos o escribe tu consulta.',null);return;
+    }
+    // 'no-speech': si aún no habló nada, seguimos; si ya habló, cerramos
+    if(e.error==='no-speech' && !gotAnySpeech){ return; }
+  };
+  r.onend=()=>{
+    // Si el usuario NO paró y sigue en modo escucha y NO hemos detectado
+    // fin por silencio -> reiniciar para seguir escuchando.
+    if(!userStopped && voiceState==='listening' && !finalizing){
+      if(!restartGuard){
+        restartGuard=true;
+        setTimeout(()=>{restartGuard=false;try{r.start();}catch(err){}},120);
+      }
+      return;
+    }
+    finalizeRecording();
+  };
+  return r;
+}
+
+function finalizeRecording(){
+  if(finalizing) return;          // evita doble cierre
+  finalizing=true;
+  clearSilenceTimer();
+  voiceState='idle';
+  exitListeningUI();
+  const result=(finalTranscript+' '+interimTranscript).trim();
+  finalTranscript='';interimTranscript='';gotAnySpeech=false;
+  finalizing=false;
+  if(result){processInput(result,true);}
+  else{botMsg('No alcancé a escucharte bien &#128542; &#191;Puedes repetirlo o escribirlo?',null);}
+}
+
+function toggleMic(){
+  if(!SpeechAPI){document.getElementById('no-sr').style.display='block';return;}
+  if(voiceState==='listening'){
+    // Cierre manual inmediato
+    userStopped=true;clearSilenceTimer();
+    try{recog.stop();}catch(e){finalizeRecording();}
+    return;
+  }
+  // Iniciar
+  userStopped=false;finalizing=false;finalTranscript='';interimTranscript='';
+  restartGuard=false;gotAnySpeech=false;voiceState='listening';
+  recog=buildRecognizer();enterListeningUI();
+  try{recog.start();}catch(e){voiceState='idle';exitListeningUI();}
+}
+if(!SpeechAPI){document.addEventListener('DOMContentLoaded',()=>{const ns=document.getElementById('no-sr');if(ns)ns.style.display='block';});}
+
+/* ─── RESET + INIT ─── */
+function resetFlow(){step=S.INIT;ctx={producto:null,condicion:null,seg:null,marca:null,modelo:null,version:null,caja:null,item:null,monto:null,cuota:null,etapa:'Lead nuevo',pendingModel:null};}
+function resetChat(){if(voiceState==='listening'){userStopped=true;try{recog.stop();}catch(e){}exitListeningUI();voiceState='idle';}resetFlow();document.getElementById('wa-msgs').innerHTML='<div class="wa-date"><span>Hoy</span></div>';initChat();}
+function initChat(){
+  botMsg('&#161;Hola! &#128075; Soy el *asesor digital de Pandero*.\n\nTe ayudo a financiar tu *auto* o tu *casa* con cuotas accesibles, sin cuota inicial. &#191;Qué buscas hoy?',
+    [{l:'🚗 Financiar un auto', v:'go_auto'},{l:'🏡 Financiar casa/inmueble', v:'go_casa'},{l:'👤 Ya soy asociado', v:'go_asoc'}], 700);
+}
+initChat();
+
+</script>
+</body>
+</html>
